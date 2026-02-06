@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>30-Day Content Calendar Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Space+Grotesk:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/content-calendar-generator/style.css" />
+</head>
+
+<body>
+    <main class="shell">
+        <section class="panel">
+            <header class="hero">
+                <h1>Content Calendar Generator</h1>
+                <p>Plan your entire month of social media in seconds.</p>
+            </header>
+            <form id="calendar-form" class="form-grid">
+                <div class="field span-2">
+                    <label for="niche">Business Niche*</label>
+                    <input id="niche" type="text" placeholder="e.g., Sustainable Fashion, SaaS, Coffee Shop" required />
+                </div>
+
+                <div class="field">
+                    <label for="frequency">Posting Frequency*</label>
+                    <select id="frequency" required>
+                        <option value="Daily">Daily</option>
+                        <option value="5 times a week">5 times a week</option>
+                        <option value="3 times a week">3 times a week</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="platforms">Platforms*</label>
+                    <input id="platforms" type="text" placeholder="e.g., Instagram, TikTok, LinkedIn" required />
+                </div>
+
+                <div class="field span-2">
+                    <label for="goal">Marketing Goal*</label>
+                    <select id="goal" required>
+                        <option value="Brand Awareness">Brand Awareness</option>
+                        <option value="Lead Generation">Lead Generation</option>
+                        <option value="Community Engagement">Community Engagement</option>
+                        <option value="Direct Sales">Direct Sales</option>
+                    </select>
+                </div>
+
+                <div class="field span-2">
+                    <label for="language">Language</label>
+                    <input id="language" type="text" placeholder="English" />
+                </div>
+
+                <div class="actions span-2">
+                    <button type="submit" id="generate-btn">Generate 30-Day Calendar</button>
+                    <button type="button" id="regenerate-btn" disabled>Regenerate</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="panel output">
+            <div id="result-container" style="display: none;">
+                <div class="output-header">
+                    <h2>Your Content Calendar</h2>
+                    <button id="copy-json-btn">Copy JSON</button>
+                </div>
+
+                <div class="calendar-table-wrapper">
+                    <table class="calendar-table">
+                        <thead>
+                            <tr>
+                                <th>Day</th>
+                                <th>Topic</th>
+                                <th>Post Idea</th>
+                                <th>Format</th>
+                            </tr>
+                        </thead>
+                        <tbody id="calendar-body">
+                            <!-- JS will inject rows here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="initial-placeholder" class="placeholder">
+                <div class="placeholder-icon">📅</div>
+                <p>Fill in your business details to generate a complete monthly plan.</p>
+            </div>
+
+            <div id="status" class="status"></div>
+        </section>
+    </main>
+
+    <script src="/content-calendar-generator/script.js"></script>
+</body>
+
+</html>
